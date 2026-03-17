@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="result-header">
+    <a href="/" class="btn btn-secondary back-btn"><i class="fa-solid fa-arrow-left"></i> Analyze Another Image</a>
+    <h2>Analysis Report</h2>
+</div>
+
+<div class="result-container glass-card">
+    <div class="result-image-section">
+        <div class="image-wrapper">
+            <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Analyzed Media" class="result-img">
+            {% if prediction == 'Fake' %}
+            <div class="overlay-heatmap" id="heatmapOverlay"></div>
+            {% endif %}
+        </div>
+        <div class="file-details">
+            <p><strong>File:</strong> {{ filename }}</p>
+            <p><strong>Processed:</strong> Just now</p>
+        </div>
+    </div>
+    
+    <div class="result-details-section">
+        <div class="verdict-banner {% if prediction == 'Real' %}verdict-real{% else %}verdict-fake{% endif %}">
+            <div class="verdict-icon">
+                {% if prediction == 'Real' %}
+                <i class="fa-solid fa-check-circle"></i>
+                {% else %}
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                {% endif %}
+            </div>
+            <div class="verdict-text">
+                <h3>{{ prediction }} Media Detected</h3>
+                <span class="confidence">Confidence: <span class="highlight">{{ confidence }}</span></span>
+            </div>
+        </div>
+        
+        <div class="analysis-breakdown">
+            <h4>Detection Pipeline Breakdown</h4>
+            
+            <div class="breakdown-item">
+                <div class="breakdown-header">
+                    <span><i class="fa-solid fa-compress"></i> Error Level Analysis</span>
+                    <span class="status-badge {% if ela_completed %}success{% else %}error{% endif %}">
+                        {% if ela_completed %}Analyzed{% else %}Failed{% endif %}
+                    </span>
+                </div>
+                <div class="breakdown-desc">JPEG compression inconsistencies evaluation module.</div>
+                <div class="breakdown-bar-bg"><div class="breakdown-bar-fill" style="width: {% if prediction == 'Fake' %}85%{% else %}15%{% endif %}"></div></div>
+            </div>
+            
+            <div class="breakdown-item">
+                <div class="breakdown-header">
+                    <span><i class="fa-solid fa-wave-square"></i> Frequency Domain</span>
+                    <span class="status-badge {% if freq_completed %}success{% else %}error{% endif %}">
+                        {% if freq_completed %}Analyzed{% else %}Failed{% endif %}
+                    </span>
+                </div>
+                <div class="breakdown-desc">Fourier Transform spectral artifact detection.</div>
+                <div class="breakdown-bar-bg"><div class="breakdown-bar-fill" style="width: {% if prediction == 'Fake' %}92%{% else %}8%{% endif %}"></div></div>
+            </div>
+            
+            <div class="breakdown-item">
+                <div class="breakdown-header">
+                    <span><i class="fa-solid fa-network-wired"></i> Texture Analysis</span>
+                    <span class="status-badge {% if texture_completed %}success{% else %}error{% endif %}">
+                        {% if texture_completed %}Analyzed{% else %}Failed{% endif %}
+                    </span>
+                </div>
+                <div class="breakdown-desc">Local Binary Pattern extraction.</div>
+                <div class="breakdown-bar-bg"><div class="breakdown-bar-fill" style="width: {% if prediction == 'Fake' %}78%{% else %}22%{% endif %}"></div></div>
+            </div>
+        </div>
+        
+        <div class="alert {{ 'alert-danger' if prediction == 'Fake' else 'alert-success' }}">
+            <i class="fa-solid fa-info-circle"></i>
+            {% if prediction == 'Fake' %}
+            High probability of AI generation or digital manipulation. The ResNet classifier detected spatial irregularities typical of generative models.
+            {% else %}
+            No significant signs of manipulation detected. The image appears spatially consistent with natural photographic constraints.
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

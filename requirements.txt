@@ -1,0 +1,9 @@
+Flask
+opencv-python-headless
+numpy
+Pillow
+torch
+torchvision
+scikit-image
+matplotlib
+Werkzeug
