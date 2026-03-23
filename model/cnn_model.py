@@ -60,9 +60,9 @@ def predict_with_cnn(image_path, model=None):
         # Get probabilities
         probabilities = torch.nn.functional.softmax(output[0], dim=0)
         
-        # Index 0: Real, Index 1: Fake
-        fake_prob = probabilities[1].item() * 100
-        real_prob = probabilities[0].item() * 100
+        # Index 0: Fake, Index 1: Real (Alphabetical sorting by ImageFolder)
+        fake_prob = probabilities[0].item() * 100
+        real_prob = probabilities[1].item() * 100
         
         # Threshold logic
         if fake_prob > 50.0:

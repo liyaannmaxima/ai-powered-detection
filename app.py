@@ -5,10 +5,10 @@ from model.detector import process_and_predict
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'uploads'
-app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16 MB max
+app.config['MAX_CONTENT_LENGTH'] = 64 * 1024 * 1024  # 64 MB max
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp'}
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'mp4', 'avi', 'mov', 'mkv'}
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -33,7 +33,7 @@ def index():
             if request.headers.get('Accept') == 'application/json':
                 return jsonify(result)
             
-            return redirect(url_for('result_page', filename=filename, **result))
+            return redirect(url_for('result_page', **result))
             
     return render_template('index.html')
 
